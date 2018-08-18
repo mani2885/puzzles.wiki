@@ -185,3 +185,13 @@ Let us now consider a Binary Tree (BT). A BT need not satisfy the last 3 conditi
 4. ~~duplicate keys are not allowed.~~
 
 Since there is no constraint on where to place a new node in a BT, how to we select the position for the new node? One way is to visits nodes by levels from top to bottom and from left to right and insert the new node in the first empty location. This type of traversal is called the "level order" traversal and is the only kind of "breadth-first" traversal.
+
+If we were to perform a levelOrder traversal on our BST example, the output will be:
+`25 20 36 10 22 30 40 5 12 28 38 48 1 8 15 45 50`
+The logic for this traversal method would be:
+1. Initialize a FIFO queue and add the root node to queue.
+Until 
+2. take the node at the head of the queue
+3. enqueue or append its left child and right child (in that order) to end of the queue
+4. remove the node from the head of the queue
+5. repeat steps 2 through 4
