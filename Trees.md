@@ -221,3 +221,38 @@ Lets apply levelOrder traversal for the BST example. Output is:
 ```
 25 20 36 10 22 30 40 5 12 28 38 48 1 8 15 45 50
 ```
+
+Below is the code for adding node in levelOrder. Assign the new key value to the first empty child we encounter during the traversal (note we first visit the left child first and then the right child):
+
+```python
+class BT:
+	def __init__(self):
+		self.root = None
+		self.size = 0
+	
+	def _add(self,queue,value):
+		if not queue:
+			return
+		head = queue.popleft()
+		for node in [head.leftchild, head.rightchild]:
+			if node:
+				queue.append(node)
+			elif not head.hasleftchild():
+				head.leftchild = Node(value)
+				return
+			elif not head.hasrightchild():
+				head.rightchild = Node(value)
+				return
+		if queue:
+			self._add(queue, value)
+			
+	def add(self, value):
+		if self.root == None:
+			self.root = Node(value)
+			self.size = self.size + 1
+		else:
+			q = deque()
+			q.append(self.root)
+			self._add(q,value)
+
+```
