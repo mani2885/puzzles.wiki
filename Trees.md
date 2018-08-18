@@ -190,8 +190,8 @@ If we were to perform a levelOrder traversal on our BST example, the output will
 `25 20 36 10 22 30 40 5 12 28 38 48 1 8 15 45 50`
 The logic for this traversal method would be:
 1. Initialize a FIFO queue and add the root node to queue.
-Until 
-2. take the node at the head of the queue
-3. enqueue or append its left child and right child (in that order) to end of the queue
-4. remove the node from the head of the queue
-5. repeat steps 2 through 4
+Until all nodes are traversed − 
+  2. take the node at the head of the queue
+  3. enqueue or append its left child and right child (in that order) to end of the queue
+  4. remove the node from the head of the queue
+  5. repeat steps 2 through 4
