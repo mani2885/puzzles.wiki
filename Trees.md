@@ -6,7 +6,7 @@ A BST is a binary tree where nodes are ordered in the following way:
 * duplicate keys are not allowed.
 
 ### Class for Tree Node:
-```
+```python
 class Node:
 	def __init__(self,value,parent=None,leftchild=None,rightchild=None):
 		self.value = value
@@ -22,7 +22,7 @@ class Node:
 
 ```
 ### Class for Binary Search Tree (BST)
-```
+```python
 class BST:
 	def __init__(self):
 		self.root = None
@@ -53,7 +53,7 @@ class BST:
 ```
 
 ### Adding a node to BST
-```
+```python
 			
 if __name__ == "__main__":
 	b = BST()
@@ -71,7 +71,7 @@ The BST tree after the above operation will be:
 ### Given a tree, is it a BST?
 Before we attempt to answer this question, let us first look at what property distinguishes a BST from a non-BST. Take any subtree in the BST and we find that the root node is >= left node and root node is < right node. We can use this property to check if a tree is BST or not:
 
-```
+```python
 	def _isBST(self, node):
 		if node is None:
 			return True
@@ -90,7 +90,9 @@ Before we attempt to answer this question, let us first look at what property di
 
 
 
-There is another property of BST that we can take advantage. If we perform an InOrder traversal on a BST, we end up visiting the nodes in the increasing order of the keys. There are in fact three different types of depth-first traversals on trees:
+There is another property of BST that we can take advantage. If we perform an InOrder traversal on a BST, we end up visiting the nodes in the increasing order of the keys. 
+
+There are in fact three different types of depth-first traversals on trees:
 * PreOrder traversal - visit the parent first and then left and right children;
 * InOrder traversal - visit the left child, then the parent and the right child;
 * PostOrder traversal - visit left child, then the right child and then the parent; 
@@ -104,7 +106,7 @@ The picture below demonstrates the order of node visitation. Number 1 denote the
 > ![Source: https://www.cs.cmu.edu/~adamchik/15-121/lectures/Trees/trees.html](https://www.cs.cmu.edu/~adamchik/15-121/lectures/Trees/pix/traversalEuler.bmp)
 
 Applying InOrder traversal to our example, we see that the nodes are visited in the increasing order of key value. The corresponding code is:
-```
+```python
 def _inOrder(self,node):
 	if (node is None):
 		return
@@ -121,8 +123,8 @@ Output is:
 1 5 8 10 12 15 20 22 25 28 30 36 38 40 45 48 50
 ```
 
-The code preOrder and postOrder traversal are:
-```
+The code for preOrder and postOrder traversal are:
+```python
 def _preOrder(self,node):
 	if (node is None):
 		return
@@ -140,7 +142,7 @@ Output is:
 25 20 10 5 1 8 12 15 22 36 30 28 40 38 48 45 50
 ```
 
-```
+```python
 def _postOrder(self,node):
 	if (node is None):
 		return
@@ -156,4 +158,21 @@ def postOrder(self):
 Output is:
 ```
 1 8 5 15 12 10 22 20 28 30 38 45 50 48 40 36 25
+```
+Now back to our original problem - if an inOrder traversal does not follow an increasing order of the keys, then the tree is not a BST.
+
+```python
+def _isBST2(self,node,prevnode=None):
+	# parent was last node in the traversal path
+	if node is None:
+		return True
+	else:
+		self._isBST2(node.leftchild,prevnode)
+		if prevnode is not None and prevnode.value > node.value:
+			return False
+	return self._isBST2(node.rightchild,node)
+
+def isBST2(self):
+	return self._isBST2(self.root)
+
 ```
