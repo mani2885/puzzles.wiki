@@ -1,3 +1,4 @@
+## Binary Search Trees
 ### Class for Tree Node:
 ```
 class Node:
