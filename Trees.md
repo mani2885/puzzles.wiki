@@ -1,5 +1,5 @@
 ### Class for Tree Node:
-```# 
+```
 class Node:
 	def __init__(self,value,parent=None,leftchild=None,rightchild=None):
 		self.value = value
@@ -64,3 +64,47 @@ if __name__ == "__main__":
 
 The BST tree after the above operation will be:
 ![](http://btechsmartclass.com/DS/images/BST%20Example.png)
+
+### Given a tree, is it a BST?
+Before we attempt to answer this question, let us first look at what property distinguishes a BST from a non-BST. Take any subtree in the BST and we find that the root node is >= left node and root node is < right node. We can use this property to check if a tree is BST or not:
+
+```
+	def _isBST(self, node):
+		if node is None:
+			return True
+		if node.hasleftchild():
+			if node.value < node.leftchild.value:
+				print(node.value , node.leftchild.value)
+				return False
+		if node.hasrightchild():
+			if node.value > node.rightchild.value:
+				return False
+		return self._isBST(node.leftchild) and self._isBST(node.rightchild)
+	
+	def isBST(self):
+		return self._isBST(self.root)
+
+```
+
+
+
+If we traverse the tree in the order mentioned below, we end up visiting the nodes in increasing order. 
+
+Until all nodes are traversed −
+* Step 1 − Recursively traverse left subtree.
+* Step 2 − Visit root node.
+* Step 3 − Recursively traverse right subtree.
+
+Such a traversal is called In-Order traversal. The corresponding code is:
+```
+def _inOrder(self,node):
+	if (node is None):
+		return
+	else:
+		self._inOrder(node.leftchild) 
+		print(node.value, end=' ')
+		self._inOrder(node.rightchild)
+
+def inOrder(self):
+	self._inOrder(self.root)			
+```
