@@ -184,3 +184,4 @@ Let us now consider a Binary Tree (BT). A BT need not satisfy the last 3 conditi
 3. ~~the keys in the right subtree are greater the key in its parent node, in short P < R;~~
 4. ~~duplicate keys are not allowed.~~
 
+Since there is no constraint on where to place a new node in a BT, how to we select the position for the new node? One way is to visits nodes by levels from top to bottom and from left to right and insert the new node in the first empty location. This type of traversal is called the "level order" traversal and is the only kind of "breadth-first" traversal.
