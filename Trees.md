@@ -8,14 +8,10 @@ class Node:
 		self.rightchild = rightchild
 
 	def hasleftchild(self):
-		if self.leftchild != None:
-			return True
-		return False
+		return (self.leftchild != None)
 
 	def hasrightchild(self):
-		if self.rightchild != None:
-			return True
-		return False
+		return (self.rightchild != None)
 
 ```
 ### Class for Binary Search Tree (BST)
