@@ -199,3 +199,23 @@ The logic for this traversal method would be:
 2. enqueue or append its left child and right child (in that order) to end of the queue
 
 3. repeat steps 1 and 2
+
+```python
+def levelOrder(self):
+	queue = deque()
+	queue.append(self.root)
+	self._levelOrder(queue)
+	
+def _levelOrder(self,queue):
+	if not queue:
+		return
+	head = queue.popleft()
+	print(head.value, end=' ')
+	[ queue.append(node) for node in [head.leftchild, head.rightchild] if node]
+	if queue:
+		self._levelOrder(queue)
+```
+Lets apply levelOrder traversal for the BST example. Output is:
+```
+25 20 36 10 22 30 40 5 12 28 38 48 1 8 15 45 50
+```
