@@ -1,9 +1,9 @@
 ## Binary Search Trees
 A BST is a binary tree where nodes are ordered in the following way:
-* each node contains one key (also known as data)
-* the keys in the left subtree are less then the key in its parent node, in short L < P;
-* the keys in the right subtree are greater the key in its parent node, in short P < R;
-* duplicate keys are not allowed.
+1. each node contains one key (also known as data)
+2. the keys in the left subtree are less then the key in its parent node, in short L < P;
+3. the keys in the right subtree are greater the key in its parent node, in short P < R;
+4. duplicate keys are not allowed.
 
 ### Class for Tree Node:
 ```python
