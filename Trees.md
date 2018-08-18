@@ -194,10 +194,8 @@ The logic for this traversal method would be:
 
 + Until all nodes are traversed − 
 
-1. take the node at the head of the queue
+1. dequeue the node at the head of the queue
 
 2. enqueue or append its left child and right child (in that order) to end of the queue
 
-3. remove the node from the head of the queue
-
-4. repeat steps 1 through 3
+3. repeat steps 1 and 2
