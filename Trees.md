@@ -201,6 +201,8 @@ The logic for this traversal method would be:
 3. repeat steps 1 and 2
 
 ```python
+from collections import deque
+
 def levelOrder(self):
 	queue = deque()
 	queue.append(self.root)
