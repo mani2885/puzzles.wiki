@@ -74,7 +74,6 @@ Before we attempt to answer this question, let us first look at what property di
 			return True
 		if node.hasleftchild():
 			if node.value < node.leftchild.value:
-				print(node.value , node.leftchild.value)
 				return False
 		if node.hasrightchild():
 			if node.value > node.rightchild.value:
