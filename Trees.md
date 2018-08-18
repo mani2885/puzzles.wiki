@@ -90,7 +90,14 @@ Before we attempt to answer this question, let us first look at what property di
 
 
 
-If we traverse the tree in the order mentioned below, we end up visiting the nodes in increasing order. 
+There is another property of BST that we can take advantage. If we perform an InOrder traversal on a BST, we end up visiting the nodes in the increasing order of the keys. There are in fact three different types of depth-first traversals on trees:
+* PreOrder traversal - visit the parent first and then left and right children;
+* InOrder traversal - visit the left child, then the parent and the right child;
+* PostOrder traversal - visit left child, then the right child and then the parent; 
+
+The picture below demonstrates the order of node visitation. Number 1 denote the first node in a particular traversal and 7 denote the last node.
+![Source: https://www.cs.cmu.edu/~adamchik/15-121/lectures/Trees/trees.html](https://www.cs.cmu.edu/~adamchik/15-121/lectures/Trees/pix/traversals.bmp)
+
 
 Until all nodes are traversed −
 * Step 1 − Recursively traverse left subtree.
