@@ -99,12 +99,11 @@ The picture below demonstrates the order of node visitation. Number 1 denote the
 ![Source: https://www.cs.cmu.edu/~adamchik/15-121/lectures/Trees/trees.html](https://www.cs.cmu.edu/~adamchik/15-121/lectures/Trees/pix/traversals.bmp)
 
 
-Until all nodes are traversed −
-* Step 1 − Recursively traverse left subtree.
-* Step 2 − Visit root node.
-* Step 3 − Recursively traverse right subtree.
+> These common traversals can be represented as a single algorithm by assuming that we visit each node three times. An Euler tour is a walk around the binary tree where each edge is treated as a wall, which you cannot cross. In this walk each node will be visited either on the left, or under the below, or on the right. The Euler tour in which we visit nodes on the left produces a preorder traversal. When we visit nodes from the below, we get an inorder traversal. And when we visit nodes on the right, we get a postorder traversal.
+> Source: https://www.cs.cmu.edu/~adamchik/15-121/lectures/Trees/trees.html
+> ![Source: https://www.cs.cmu.edu/~adamchik/15-121/lectures/Trees/trees.html](https://www.cs.cmu.edu/~adamchik/15-121/lectures/Trees/pix/traversalEuler.bmp)
 
-Such a traversal is called In-Order traversal. The corresponding code is:
+Applying InOrder traversal to our example, we see that the nodes are visited in the increasing order of key value. The corresponding code is:
 ```
 def _inOrder(self,node):
 	if (node is None):
@@ -116,4 +115,45 @@ def _inOrder(self,node):
 
 def inOrder(self):
 	self._inOrder(self.root)			
+```
+Output is: 
+```
+1 5 8 10 12 15 20 22 25 28 30 36 38 40 45 48 50
+```
+
+The code preOrder and postOrder traversal are:
+```
+def _preOrder(self,node):
+	if (node is None):
+		return
+	else:
+		print(node.value, end=' ')
+		self._preOrder(node.leftchild) 
+		self._preOrder(node.rightchild)
+
+def preOrder(self):
+	self._preOrder(self.root)
+
+```
+Output is:
+```
+25 20 10 5 1 8 12 15 22 36 30 28 40 38 48 45 50
+```
+
+```
+def _postOrder(self,node):
+	if (node is None):
+		return
+	else:
+		self._postOrder(node.leftchild) 
+		self._postOrder(node.rightchild)
+		print(node.value, end=' ')
+
+def postOrder(self):
+	self._postOrder(self.root)
+
+```
+Output is:
+```
+1 8 5 15 12 10 22 20 28 30 38 45 50 48 40 36 25
 ```
