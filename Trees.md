@@ -1,4 +1,4 @@
-### Node class for Tree:
+### Class for Tree Node:
 ```# 
 class Node:
 	def __init__(self,value,parent=None,leftchild=None,rightchild=None):
@@ -61,3 +61,6 @@ if __name__ == "__main__":
 
 
 ```
+
+The BST tree after the above operation will be:
+![](http://btechsmartclass.com/DS/images/BST%20Example.png)
