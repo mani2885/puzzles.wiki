@@ -176,3 +176,11 @@ def isBST2(self):
 	return self._isBST2(self.root)
 
 ```
+
+## Binary Trees
+Let us now consider a Binary Tree (BT). A BT need not satisfy the last 3 conditions of a BST:
+1. each node contains one key (also known as data)
+2. ~~the keys in the left subtree are less then the key in its parent node, in short L < P;~~
+3. ~~the keys in the right subtree are greater the key in its parent node, in short P < R;~~
+4. ~~duplicate keys are not allowed.~~
+
