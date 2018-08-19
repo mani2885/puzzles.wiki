@@ -176,6 +176,13 @@ def isBST2(self):
 	return self._isBST2(self.root)
 
 ```
+There is one more operation on BST that takes advantage of inOrder traversal property. How do we delete a node in the BST and still not break the property of BST? The node to delete may have:
+1. no children
+2. one children
+3. both children
+
+
+
 
 ## Binary Trees
 Let us now consider a Binary Tree (BT). A BT need not satisfy the last 3 conditions of a BST:
