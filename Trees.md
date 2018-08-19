@@ -181,7 +181,36 @@ There is one more operation on BST that takes advantage of inOrder traversal pro
 2. one children
 3. both children
 
+For removing a leaf node, find the previous node and detach + delete the leaf node.
 
+```
+	def _findprev(self, node, value):
+		if node is None:
+			return None
+
+		if (node.hasleftchild() and node.leftchild.value == value) or \
+			(node.hasrightchild() and node.rightchild.value == value):
+			return node
+		elif value > node.value:
+			return self._findprev(node.rightchild, value)
+		elif value < node.value:
+			return self._findprev(node.leftchild, value)
+	
+	def findprev(self, value):
+		return self._findprev(self.root, value)
+	
+	def remove(self, value):
+		# node to remove is leaf node
+		parent = self.findprev(value)
+		if parent is not None:
+			if parent.hasleftchild() and parent.leftchild.value == value:
+				del parent.leftchild
+				parent.leftchild = None
+			elif parent.hasrightchild() and parent.rightchild.value == value:
+				del parent.rightchild
+				parent.rightchild = None
+
+```
 
 
 ## Binary Trees
