@@ -183,7 +183,7 @@ There is one more operation on BST that takes advantage of inOrder traversal pro
 
 For removing a leaf node, find the previous node and detach + delete the leaf node.
 
-```
+```python
 	def _findprev(self, node, value):
 		if node is None:
 			return None
